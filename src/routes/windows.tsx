@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage, pageHead } from "@/components/site";
 
 export const Route = createFileRoute("/windows")({
-  head: () => pageHead("Window Styles & Replacement in Enfield | AK Glazing", "Explore made-to-measure replacement windows, frame styles and glazing options for homes in Enfield and North London."),
+  staticData: { sitemap: true },
+  head: () => pageHead("Replacement Windows & Styles in Enfield | AK Glazing", "Explore made-to-measure window styles for Enfield and North London homes, from casement and sash designs to frame and glazing options.", "/windows", { breadcrumbLabel: "Windows", pageType: "Service", serviceType: "Replacement windows" }),
   component: WindowsPage,
 });
 

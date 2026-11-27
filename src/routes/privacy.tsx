@@ -1,16 +1,17 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { PageIntro, SiteLayout, pageHead } from "@/components/site";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => pageHead("Privacy Notice | AK Glazing", "How AK Glazing uses the personal details you provide when you submit a website enquiry."),
+  staticData: { sitemap: true },
+  head: () => pageHead("Privacy Notice for AK Glazing | Website Enquiries", "Read how AK Glazing handles information submitted through the website, how enquiry details are used and how to ask about your personal information.", "/privacy", { breadcrumbLabel: "Privacy notice", pageType: "WebPage" }),
   component: PrivacyPage,
 });
 
 function PrivacyPage() {
   return (
     <SiteLayout>
-      <PageIntro eyebrow="Your information" title="Privacy notice" description="A clear explanation of the details we collect when you contact AK Glazing through this website." />
+      <PageIntro eyebrow="Your information" title="Privacy notice" description="A clear explanation of the details we collect when you contact AK Glazing through this website." breadcrumbLabel="Privacy notice" />
       <article className="page-shell max-w-4xl py-12 sm:py-16 lg:py-20">
         <div className="space-y-9 text-sm leading-7 text-muted-foreground">
           <section>
@@ -35,7 +36,7 @@ function PrivacyPage() {
           </section>
           <section>
             <h2 className="font-heading text-xl font-bold text-foreground">Questions</h2>
-            <p className="mt-3">For a question about this notice or your enquiry details, please contact AK Glazing using the <a className="font-medium text-primary underline underline-offset-4" href="/quote">quote form</a>.</p>
+            <p className="mt-3">For a question about this notice or your enquiry details, please <Link className="font-medium text-primary underline underline-offset-4" to="/quote">contact AK Glazing</Link>.</p>
           </section>
           <p className="border-t border-border pt-5 text-xs">This notice covers information submitted through this website’s enquiry form.</p>
         </div>

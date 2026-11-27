@@ -7,9 +7,11 @@ import homeImage from "@/assets/ak-glazing-home.jpg";
 import { servicePages } from "@/lib/site-content";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => pageHead(
     "AK Glazing | Windows, Doors & Glazing in Enfield",
-    "Thoughtfully chosen windows, doors and glazing for homes across Enfield and North London. Explore our services or request a quote from AK Glazing.",
+    "Thoughtfully chosen windows, doors and glazing for Enfield and North London homes. Explore the services or contact AK Glazing about your project.",
+    "/",
   ),
   component: Index,
 });
@@ -23,10 +25,10 @@ function Index() {
         <div className="page-shell flex min-h-[34rem] items-center py-14 sm:min-h-[39rem] sm:py-20">
           <div className="max-w-3xl">
             <p className="text-sm font-semibold uppercase tracking-[0.1em] text-background/90">AK Glazing · Enfield &amp; North London</p>
-            <h1 className="mt-5 max-w-3xl font-heading text-5xl font-bold leading-[1.04] sm:text-6xl">A brighter, better-fitting home starts here.</h1>
+            <h1 className="mt-5 max-w-3xl font-heading text-5xl font-bold leading-[1.04] sm:text-6xl">Windows, doors and glazing for a home that feels like yours.</h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-background/90 sm:text-lg">Considered windows, doors and glazing, chosen around your home, your style and the way you live.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg" variant="secondary"><Link to="/quote">Request a quote <ArrowRight aria-hidden="true" /></Link></Button>
+              <Button asChild size="lg" variant="secondary"><Link to="/quote">Contact us <ArrowRight aria-hidden="true" /></Link></Button>
               <Button asChild className="border-background/70 bg-transparent text-background hover:bg-background/15 hover:text-background" size="lg" variant="outline"><Link to="/windows">Explore windows</Link></Button>
             </div>
           </div>
@@ -64,7 +66,7 @@ function Index() {
           <div>
             <p className="text-base leading-7 text-muted-foreground">Every property is different. Share what you’d like to change, what matters most and where the home is. We can discuss the options and help you work out a suitable next step.</p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-              {["Tell us about your home", "Explore styles and options", "Get a quote for your project", "Plan the next step together"].map((item) => <li className="flex items-center gap-3 text-sm font-medium" key={item}><Check aria-hidden="true" className="size-4 text-primary" />{item}</li>)}
+              {["Tell us about your home", "Explore styles and options", "Contact us about your project", "Plan the next step together"].map((item) => <li className="flex items-center gap-3 text-sm font-medium" key={item}><Check aria-hidden="true" className="size-4 text-primary" />{item}</li>)}
             </ul>
             <Button asChild className="mt-7" variant="outline"><Link to="/about">A little about AK Glazing <ArrowRight aria-hidden="true" /></Link></Button>
           </div>

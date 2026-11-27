@@ -6,14 +6,15 @@ import { PageIntro, QuoteBand, SiteLayout, pageHead } from "@/components/site";
 import homeImage from "@/assets/ak-glazing-home.jpg";
 
 export const Route = createFileRoute("/about")({
-  head: () => pageHead("About AK Glazing | Enfield & North London", "Learn about AK Glazing and our considered approach to windows, doors and home glazing projects across Enfield and North London."),
+  staticData: { sitemap: true },
+  head: () => pageHead("About AK Glazing | Enfield & North London", "Learn about AK Glazing and our considered approach to windows, doors and home glazing projects for homeowners across Enfield and North London.", "/about", { breadcrumbLabel: "About", pageType: "AboutPage" }),
   component: AboutPage,
 });
 
 function AboutPage() {
   return (
     <SiteLayout>
-      <PageIntro eyebrow="A little about us" title="A home improvement should feel like the right fit." description="AK Glazing helps homeowners across Enfield and North London explore windows, doors and glazing options with their home and everyday needs in mind." />
+      <PageIntro eyebrow="A little about us" title="A home improvement should feel like the right fit." description="AK Glazing helps homeowners across Enfield and North London explore windows, doors and glazing options with their home and everyday needs in mind." breadcrumbLabel="About" />
       <section className="page-shell grid gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16 lg:py-20">
         <img alt="Light-filled home with broad garden-facing glazing" className="aspect-[5/4] w-full object-cover" src={homeImage} />
         <div>

@@ -6,7 +6,7 @@ export const servicePages = {
   windows: {
     title: "Windows",
     eyebrow: "Windows made to suit your home",
-    heading: "The right windows change how a home feels.",
+    heading: "Window styles that feel right at home.",
     intro: "Explore made-to-measure window styles that let in the light, sit comfortably with your home's character and work with the way you live.",
     image: windowsImage,
     imageAlt: "Slim dark framed windows fitted to a London brick home",
@@ -23,7 +23,7 @@ export const servicePages = {
   doors: {
     title: "Doors",
     eyebrow: "A warm welcome, made personal",
-    heading: "An entrance that feels like yours.",
+    heading: "A door that feels like yours from the first look in.",
     intro: "From a front door with presence to a garden opening that brings the outside in, find a door to suit your home's character and your everyday routine.",
     image: doorsImage,
     imageAlt: "A forest-green glazed entrance door set in a London brick facade",
@@ -40,7 +40,7 @@ export const servicePages = {
   glazing: {
     title: "Glazing",
     eyebrow: "Make more of every pane",
-    heading: "Light, comfort and a clearer view.",
+    heading: "Glazing that brings comfort and light into focus.",
     intro: "Consider glazing options for your windows, doors and roof, from double glazing to carefully planned architectural glass.",
     image: windowsImage,
     imageAlt: "Contemporary window glazing in a traditional brick home",
@@ -57,7 +57,7 @@ export const servicePages = {
   extensions: {
     title: "Extensions & conservatories",
     eyebrow: "Room to grow, room to breathe",
-    heading: "A brighter way to live at home.",
+    heading: "A brighter home with a glazed extension.",
     intro: "Bring more daylight into the everyday with a conservatory, orangery or glazed extension planned around your home and garden.",
     image: extensionsImage,
     imageAlt: "Bright home extension with a glass roof and garden-facing sliding doors",
@@ -74,7 +74,7 @@ export const servicePages = {
   "roof-glazing": {
     title: "Roof glazing",
     eyebrow: "Daylight from a different angle",
-    heading: "Open up the rooms that need more light.",
+    heading: "Roof glazing for rooms that need more light.",
     intro: "Roof windows and lanterns can bring daylight into extensions, kitchens, landings and other spaces that feel a little dim.",
     image: extensionsImage,
     imageAlt: "A glazed roof lantern filling a home extension with natural light",

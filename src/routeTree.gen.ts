@@ -17,6 +17,7 @@ import { Route as GlazingRouteImport } from './routes/glazing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as QuoteRouteImport } from './routes/quote'
 import { Route as RoofGlazingRouteImport } from './routes/roof-glazing'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WindowsRouteImport } from './routes/windows'
 
 const IndexRoute = IndexRouteImport.update({
@@ -59,6 +60,11 @@ const RoofGlazingRoute = RoofGlazingRouteImport.update({
   path: '/roof-glazing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WindowsRoute = WindowsRouteImport.update({
   id: '/windows',
   path: '/windows',
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/quote': typeof QuoteRoute
   '/roof-glazing': typeof RoofGlazingRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/windows': typeof WindowsRoute
 }
 export interface FileRoutesByTo {
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/quote': typeof QuoteRoute
   '/roof-glazing': typeof RoofGlazingRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/windows': typeof WindowsRoute
 }
 export interface FileRoutesById {
@@ -97,6 +105,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/quote': typeof QuoteRoute
   '/roof-glazing': typeof RoofGlazingRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/windows': typeof WindowsRoute
 }
 export interface FileRouteTypes {
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/quote'
     | '/roof-glazing'
+    | '/sitemap.xml'
     | '/windows'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/quote'
     | '/roof-glazing'
+    | '/sitemap.xml'
     | '/windows'
   id:
     | '__root__'
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/quote'
     | '/roof-glazing'
+    | '/sitemap.xml'
     | '/windows'
   fileRoutesById: FileRoutesById
 }
@@ -144,6 +156,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   QuoteRoute: typeof QuoteRoute
   RoofGlazingRoute: typeof RoofGlazingRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WindowsRoute: typeof WindowsRoute
 }
 
@@ -205,6 +218,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoofGlazingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/windows': {
       id: '/windows'
       path: '/windows'
@@ -224,6 +244,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   QuoteRoute: QuoteRoute,
   RoofGlazingRoute: RoofGlazingRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   WindowsRoute: WindowsRoute,
 }
 export const routeTree = rootRouteImport

@@ -9,9 +9,18 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 import { quoteRequestSchema, quoteServices, type QuoteRequestInput } from "@/lib/quote-schema";
 import { servicePages, type ServiceSlug } from "@/lib/site-content";
 import { submitQuoteRequest } from "@/lib/quote.functions";
+import { absoluteSiteUrl, createBreadcrumbSchema, createPageSchema } from "@/lib/seo";
 
 const mapsUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2477.42706786954!2d-0.0619314!3d51.615385599999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48761f6c83fd127d%3A0xd4e5aae9968ca072!2sAk%20glazing!5e0!3m2!1sen!2s!4v1794658449646!5m2!1sen!2s";
 const reviewsUrl = "https://www.google.com/maps?cid=15340855625937363058";
@@ -25,6 +34,22 @@ const navigation = [
   { label: "About", to: "/about" as const },
 ];
 
+const servicePaths: Record<ServiceSlug, `/${ServiceSlug}`> = {
+  windows: "/windows",
+  doors: "/doors",
+  glazing: "/glazing",
+  extensions: "/extensions",
+  "roof-glazing": "/roof-glazing",
+};
+
+const relatedServices: Record<ServiceSlug, ServiceSlug[]> = {
+  windows: ["glazing", "doors"],
+  doors: ["windows", "extensions"],
+  glazing: ["windows", "roof-glazing"],
+  extensions: ["doors", "roof-glazing"],
+  "roof-glazing": ["glazing", "extensions"],
+};
+
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -34,7 +59,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         <div className="page-shell flex min-h-9 items-center justify-between gap-4 text-xs sm:text-sm">
           <span>Thoughtful glazing for homes across Enfield &amp; North London</span>
           <Link className="hidden items-center gap-1 font-medium sm:inline-flex" to="/quote">
-            Request a quote <ArrowRight aria-hidden="true" className="size-3.5" />
+            Contact us <ArrowRight aria-hidden="true" className="size-3.5" />
           </Link>
         </div>
       </div>
@@ -52,7 +77,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </nav>
           <div className="flex items-center gap-2">
             <Button asChild className="hidden shrink-0 lg:inline-flex" size="default">
-              <Link to="/quote">Get a quote</Link>
+              <Link to="/quote">Contact us</Link>
             </Button>
             <button
               aria-controls="mobile-navigation"
@@ -106,7 +131,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                   </Link>
                 ))}
                 <Button asChild className="mt-3" size="default">
-                  <Link onClick={() => setMenuOpen(false)} to="/quote">Get a quote</Link>
+                  <Link onClick={() => setMenuOpen(false)} to="/quote">Contact us</Link>
                 </Button>
               </div>
             </nav>
@@ -146,7 +171,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <h2 className="font-heading text-base font-bold">Start a conversation</h2>
             <p className="mt-4 text-sm leading-6 text-background/75">Tell us what you have in mind and where the property is. We’ll take it from there.</p>
             <Button asChild className="mt-5" variant="secondary">
-              <Link to="/quote">Request a quote <ArrowRight aria-hidden="true" /></Link>
+              <Link to="/quote">Contact us <ArrowRight aria-hidden="true" /></Link>
             </Button>
           </div>
         </div>
@@ -236,23 +261,66 @@ function FloatingContactActions() {
   );
 }
 
-export function pageHead(title: string, description: string) {
+type PageHeadOptions = {
+  breadcrumbLabel?: string;
+  pageType?: "AboutPage" | "ContactPage" | "WebPage" | "Service";
+  serviceType?: string;
+};
+
+export function pageHead(title: string, description: string, path: string, options: PageHeadOptions = {}) {
+  const url = absoluteSiteUrl(path);
+  const scripts = [];
+
+  if (options.breadcrumbLabel) {
+    scripts.push({
+      type: "application/ld+json",
+      children: JSON.stringify(createBreadcrumbSchema(options.breadcrumbLabel, path)),
+    });
+  }
+
+  if (options.pageType) {
+    scripts.push({
+      type: "application/ld+json",
+      children: JSON.stringify(createPageSchema(options.pageType, title, description, path, options.serviceType)),
+    });
+  }
+
   return {
     meta: [
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      { property: "og:url", content: url },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
     ],
+    links: [{ rel: "canonical", href: url }],
+    scripts,
   };
 }
 
-export function PageIntro({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
+function BreadcrumbTrail({ current }: { current: string }) {
+  return (
+    <Breadcrumb className="mb-5 text-xs">
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem><BreadcrumbPage>{current}</BreadcrumbPage></BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
+
+export function PageIntro({ eyebrow, title, description, breadcrumbLabel }: { eyebrow: string; title: string; description: string; breadcrumbLabel: string }) {
   return (
     <section className="border-b border-border bg-secondary/50">
       <div className="page-shell py-12 sm:py-16 lg:py-20">
+        <BreadcrumbTrail current={breadcrumbLabel} />
         <p className="text-sm font-semibold uppercase tracking-[0.08em] text-primary">{eyebrow}</p>
         <h1 className="mt-4 max-w-4xl font-heading text-4xl font-bold leading-[1.08] sm:text-5xl">{title}</h1>
         <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">{description}</p>
@@ -265,13 +333,14 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
   const service = servicePages[slug];
   return (
     <SiteLayout>
+      <div className="page-shell pt-5"><BreadcrumbTrail current={service.title} /></div>
       <section className="page-shell grid gap-10 py-12 sm:py-16 lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:gap-14 lg:py-20">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.08em] text-primary">{service.eyebrow}</p>
           <h1 className="mt-4 font-heading text-4xl font-bold leading-[1.08] sm:text-5xl">{service.heading}</h1>
           <p className="mt-6 text-base leading-7 text-muted-foreground sm:text-lg">{service.intro}</p>
           <p className="mt-4 text-sm leading-6 text-muted-foreground">Serving Enfield and North London.</p>
-          <Button asChild className="mt-7" size="lg"><Link to="/quote">Talk to us about {service.title.toLowerCase()} <ArrowRight aria-hidden="true" /></Link></Button>
+          <Button asChild className="mt-7" size="lg"><Link to="/quote">Contact us about {service.title.toLowerCase()} <ArrowRight aria-hidden="true" /></Link></Button>
         </div>
         <img alt={service.imageAlt} className="aspect-[5/4] w-full object-cover" height={service.imageHeight} src={service.image} width={service.imageWidth} />
       </section>
@@ -292,6 +361,18 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
             </ul>
           </div>
         </div>
+      </section>
+      <section className="page-shell py-9" aria-labelledby="related-services-heading">
+        <h2 className="font-heading text-xl font-bold" id="related-services-heading">Explore related services</h2>
+        <ul className="mt-4 grid gap-x-8 sm:grid-cols-2">
+          {relatedServices[slug].map((relatedSlug) => (
+            <li className="border-t border-border" key={relatedSlug}>
+              <Link className="flex items-center justify-between gap-4 py-4 font-medium hover:text-primary" to={servicePaths[relatedSlug]}>
+                {servicePages[relatedSlug].title}<ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
       <section className="page-shell py-12 sm:py-16 lg:py-20">
         <h2 className="font-heading text-3xl font-bold">A few things you might be wondering</h2>
@@ -319,7 +400,7 @@ export function QuoteBand() {
           <h2 className="font-heading text-2xl font-bold">Have a project in mind?</h2>
           <p className="mt-2 text-sm text-primary-foreground/80">Tell us a little about it. We’ll help you find a sensible next step.</p>
         </div>
-        <Button asChild className="shrink-0" variant="secondary"><Link to="/quote">Request a quote <ArrowRight aria-hidden="true" /></Link></Button>
+        <Button asChild className="shrink-0" variant="secondary"><Link to="/quote">Contact us <ArrowRight aria-hidden="true" /></Link></Button>
       </div>
     </section>
   );
@@ -412,7 +493,7 @@ export function QuoteForm() {
       </div>
       {status === "error" && <p className="text-sm text-destructive" role="alert">We couldn’t send your request just now. Please try again in a moment.</p>}
       <div>
-        <Button disabled={status === "sending"} size="lg" type="submit">{status === "sending" ? "Sending…" : "Send quote request"} <ArrowRight aria-hidden="true" /></Button>
+        <Button disabled={status === "sending"} size="lg" type="submit">{status === "sending" ? "Sending…" : "Send your enquiry"} <ArrowRight aria-hidden="true" /></Button>
       </div>
     </form>
   );

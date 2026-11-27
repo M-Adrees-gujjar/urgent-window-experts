@@ -29,4 +29,5 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-Public pages use independent file-based routes with a shared site shell and quote form, so each service page can own search metadata while navigation stays consistent.
+Public pages use independent file-based routes with a shared site shell and contact form; shared SEO helpers consume leaf-specific canonical, breadcrumb and schema inputs so metadata and navigation stay consistent.
+Generate the public sitemap from each route's required staticData decision instead of maintaining a duplicate URL list, so new public pages stay discoverable without fabricated timestamps.

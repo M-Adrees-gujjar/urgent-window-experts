@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { absoluteSiteUrl, ORGANIZATION_ID, PUBLIC_SITE_ORIGIN } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -74,10 +75,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
+    // Keep site-wide defaults here; each content route owns its title, description and canonical URL.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -89,7 +89,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: "Windows, doors and glazing for homes across Enfield and North London." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -100,6 +99,31 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/fav-icon.png", type: "image/png" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "@id": ORGANIZATION_ID,
+          name: "AK Glazing",
+          url: PUBLIC_SITE_ORIGIN,
+          logo: absoluteSiteUrl("/web-logo.png"),
+          areaServed: ["Enfield", "North London"],
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": `${PUBLIC_SITE_ORIGIN}/#website`,
+          name: "AK Glazing",
+          url: PUBLIC_SITE_ORIGIN,
+          publisher: { "@id": ORGANIZATION_ID },
+        }),
+      },
     ],
   }),
   shellComponent: RootShell,

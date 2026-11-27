@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://urgent-window-experts.lovable.app/sitemap.xml
