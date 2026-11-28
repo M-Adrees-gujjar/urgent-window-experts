@@ -176,13 +176,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </div>
         </div>
         <div className="border-t border-background/20">
-          <div className="page-shell flex flex-wrap justify-between gap-3 py-4 text-xs text-background/65">
-            <span>© {new Date().getFullYear()} AK Glazing</span>
-            <span>Homes across Enfield &amp; North London</span>
-          </div>
-        </div>
-        <div className="border-t border-background/10">
-          <div className="flex justify-center py-3">
+          <div className="page-shell flex flex-col items-center gap-3 pb-[6.5rem] pt-5 text-center text-xs text-background/65 md:flex-row md:justify-between md:gap-4 md:pb-4 md:text-left">
+            <p>© {new Date().getFullYear()} AK Glazing <span aria-hidden="true">·</span> Homes across Enfield &amp; North London</p>
             <a
               className="inline-flex items-center gap-2 text-xs text-background/70 transition-colors hover:text-background"
               href="https://www.metrovalleydigital.com"
