@@ -26,12 +26,12 @@ const mapsUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2477.4270
 const reviewsUrl = "https://www.google.com/maps?cid=15340855625937363058";
 
 const navigation = [
+  { label: "About", to: "/about" as const },
   { label: "Windows", to: "/windows" as const },
   { label: "Doors", to: "/doors" as const },
   { label: "Glazing", to: "/glazing" as const },
   { label: "Extensions", to: "/extensions" as const },
   { label: "Roof glazing", to: "/roof-glazing" as const },
-  { label: "About", to: "/about" as const },
 ];
 
 const servicePaths: Record<ServiceSlug, `/${ServiceSlug}`> = {
@@ -63,7 +63,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </Link>
         </div>
       </div>
-      <header className="border-b border-border bg-background">
+      <header className="sticky top-0 z-40 border-b border-border bg-background">
         <div className="page-shell flex min-h-[5.25rem] items-center justify-between gap-5">
           <Link aria-label="AK Glazing home" className="flex shrink-0 items-center" onClick={() => setMenuOpen(false)} to="/">
             <img alt="AK Glazing — Enfield & North London" className="h-14 w-[84px] object-contain" height="1024" src="/web-logo.png" width="1536" />
