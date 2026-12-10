@@ -151,35 +151,41 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         />
       </section>
       <footer className="bg-foreground text-background">
-        <div className="page-shell grid gap-10 py-12 md:grid-cols-[1.2fr_1fr_1fr] md:py-16">
-          <div>
+        <div className="page-shell grid gap-12 py-14 sm:py-16 md:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_0.8fr_1fr] lg:gap-10">
+          <div className="max-w-sm">
             <Link aria-label="AK Glazing home" className="inline-flex items-center" to="/">
               <img alt="AK Glazing — Enfield & North London" className="h-16 w-24 object-contain" height="1024" src="/web-logo.png" width="1536" />
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-6 text-background/75">Windows, doors and glazing, considered for your home and the way you live.</p>
+            <p className="mt-4 text-sm leading-6 text-background/75">Windows, doors and glazing, considered for your home and the way you live.</p>
             <p className="mt-3 text-sm text-background/75">Serving Enfield and North London.</p>
           </div>
           <div>
-            <h2 className="font-heading text-base font-bold">Explore</h2>
-            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm text-background/75">
-              {navigation.map((item) => <li key={item.to}><Link className="hover:text-background" to={item.to}>{item.label}</Link></li>)}
-              <li><Link className="hover:text-background" to="/about">About us</Link></li>
-              <li><Link className="hover:text-background" to="/privacy">Privacy</Link></li>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-background/50">Services</h2>
+            <ul className="mt-5 grid gap-3 text-sm text-background/75">
+              {navigation.filter((item) => item.to !== "/about").map((item) => <li key={item.to}><Link className="transition-colors hover:text-background" to={item.to}>{item.label}</Link></li>)}
             </ul>
           </div>
           <div>
-            <h2 className="font-heading text-base font-bold">Start a conversation</h2>
-            <p className="mt-4 text-sm leading-6 text-background/75">Tell us what you have in mind and where the property is. We’ll take it from there.</p>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-background/50">Company</h2>
+            <ul className="mt-5 grid gap-3 text-sm text-background/75">
+              <li><Link className="transition-colors hover:text-background" to="/about">About us</Link></li>
+              <li><Link className="transition-colors hover:text-background" to="/privacy">Privacy notice</Link></li>
+              <li><Link className="transition-colors hover:text-background" to="/quote">Contact us</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-background/50">Start a conversation</h2>
+            <p className="mt-5 text-sm leading-6 text-background/75">Tell us what you have in mind and where the property is. We’ll take it from there.</p>
             <Button asChild className="mt-5" variant="secondary">
               <Link to="/quote">Contact us <ArrowRight aria-hidden="true" /></Link>
             </Button>
           </div>
         </div>
-        <div className="border-t border-background/20">
-          <div className="page-shell flex flex-col items-center gap-3 pb-[6.5rem] pt-5 text-center text-xs text-background/65 md:flex-row md:justify-between md:gap-4 md:pb-4 md:text-left">
+        <div className="border-t border-background/15">
+          <div className="page-shell flex flex-col items-center gap-3 pb-[6.5rem] pt-5 text-center text-xs text-background/55 md:flex-row md:justify-between md:gap-4 md:pb-4 md:text-left">
             <p>© {new Date().getFullYear()} AK Glazing <span aria-hidden="true">·</span> Homes across Enfield &amp; North London</p>
             <a
-              className="inline-flex items-center gap-2 text-xs text-background/70 transition-colors hover:text-background"
+              className="inline-flex items-center gap-2 text-xs text-background/65 transition-colors hover:text-background"
               href="https://www.metrovalleydigital.com"
               rel="noreferrer"
               target="_blank"
@@ -313,7 +319,7 @@ function BreadcrumbTrail({ current }: { current: string }) {
 
 export function PageIntro({ eyebrow, title, description, breadcrumbLabel }: { eyebrow: string; title: string; description: string; breadcrumbLabel: string }) {
   return (
-    <section className="border-b border-border bg-secondary/50">
+    <section className="motion-enter border-b border-border bg-secondary/50">
       <div className="page-shell py-12 sm:py-16 lg:py-20">
         <BreadcrumbTrail current={breadcrumbLabel} />
         <p className="text-sm font-semibold uppercase tracking-[0.08em] text-primary">{eyebrow}</p>
@@ -329,15 +335,15 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
   return (
     <SiteLayout>
       <div className="page-shell pt-5"><BreadcrumbTrail current={service.title} /></div>
-      <section className="page-shell grid gap-10 py-12 sm:py-16 lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:gap-14 lg:py-20">
+      <section className="motion-enter page-shell grid gap-10 py-12 sm:py-16 lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:gap-14 lg:py-20">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.08em] text-primary">{service.eyebrow}</p>
           <h1 className="mt-4 font-heading text-4xl font-bold leading-[1.08] sm:text-5xl">{service.heading}</h1>
           <p className="mt-6 text-base leading-7 text-muted-foreground sm:text-lg">{service.intro}</p>
           <p className="mt-4 text-sm leading-6 text-muted-foreground">Serving Enfield and North London.</p>
-          <Button asChild className="mt-7" size="lg"><Link to="/quote">Contact us about {service.title.toLowerCase()} <ArrowRight aria-hidden="true" /></Link></Button>
+          <Button asChild className="mt-7 h-auto min-h-11 max-w-full whitespace-normal px-4 py-2 text-left" size="lg"><Link to="/quote">Contact us about {service.title.toLowerCase()} <ArrowRight aria-hidden="true" /></Link></Button>
         </div>
-        <img alt={service.imageAlt} className="aspect-[5/4] w-full object-cover" height={service.imageHeight} src={service.image} width={service.imageWidth} />
+        <img alt={service.imageAlt} className="site-card motion-enter aspect-[5/4] w-full object-cover" height={service.imageHeight} src={service.image} width={service.imageWidth} />
       </section>
       <section className="bg-secondary/60">
         <div className="page-shell grid gap-10 py-12 sm:py-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:py-20">
@@ -347,9 +353,9 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
           </div>
           <div>
             <p className="text-base leading-7 text-muted-foreground">{service.detail}</p>
-            <ul className="mt-7 grid gap-4 sm:grid-cols-2">
+            <ul className="motion-stagger mt-7 grid gap-4 sm:grid-cols-2">
               {service.features.map((feature) => (
-                <li className="flex items-start gap-3 border-t border-border pt-4 text-sm leading-6" key={feature}>
+                <li className="site-card flex items-start gap-3 p-5 text-sm leading-6" key={feature}>
                   <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-primary" />{feature}
                 </li>
               ))}
@@ -359,10 +365,10 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
       </section>
       <section className="page-shell py-9" aria-labelledby="related-services-heading">
         <h2 className="font-heading text-xl font-bold" id="related-services-heading">Explore related services</h2>
-        <ul className="mt-4 grid gap-x-8 sm:grid-cols-2">
+        <ul className="motion-stagger mt-4 grid gap-3 sm:grid-cols-2">
           {relatedServices[slug].map((relatedSlug) => (
-            <li className="border-t border-border" key={relatedSlug}>
-              <Link className="flex items-center justify-between gap-4 py-4 font-medium hover:text-primary" to={servicePaths[relatedSlug]}>
+            <li className="site-card overflow-hidden" key={relatedSlug}>
+              <Link className="flex items-center justify-between gap-4 p-4 font-medium transition-colors hover:text-primary" to={servicePaths[relatedSlug]}>
                 {servicePages[relatedSlug].title}<ArrowRight aria-hidden="true" className="size-4 shrink-0" />
               </Link>
             </li>
@@ -371,13 +377,13 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
       </section>
       <section className="page-shell py-12 sm:py-16 lg:py-20">
         <h2 className="font-heading text-3xl font-bold">A few things you might be wondering</h2>
-        <div className="mt-7 divide-y divide-border border-y border-border">
+        <div className="motion-stagger mt-7 grid gap-3">
           {service.faqs.map((faq) => (
-            <details className="group py-5" key={faq.question}>
+            <details className="site-card group p-5" key={faq.question}>
               <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-heading text-lg font-semibold marker:hidden">
                 {faq.question}<ChevronDown aria-hidden="true" className="size-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
               </summary>
-              <p className="max-w-3xl pt-4 text-sm leading-7 text-muted-foreground">{faq.answer}</p>
+              <p className="max-w-3xl pt-3 text-sm leading-7 text-muted-foreground">{faq.answer}</p>
             </details>
           ))}
         </div>
@@ -389,7 +395,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
 
 export function QuoteBand() {
   return (
-    <section className="bg-primary text-primary-foreground">
+    <section className="motion-enter bg-primary text-primary-foreground">
       <div className="page-shell flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between sm:py-12">
         <div>
           <h2 className="font-heading text-2xl font-bold">Have a project in mind?</h2>
@@ -440,7 +446,7 @@ export function QuoteForm() {
 
   if (status === "success") {
     return (
-      <div className="border-l-4 border-primary bg-secondary/60 p-6 sm:p-8" role="status">
+      <div className="site-card motion-enter p-6 sm:p-8" role="status">
         <Check aria-hidden="true" className="size-7 text-primary" />
         <h2 className="mt-4 font-heading text-2xl font-bold">Thanks — we’ve received your request.</h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">Your details have been sent to AK Glazing. We appreciate you getting in touch.</p>
@@ -449,7 +455,7 @@ export function QuoteForm() {
   }
 
   return (
-    <form className="grid gap-5" noValidate onSubmit={handleSubmit}>
+    <form className="site-card motion-enter grid gap-5 p-5 sm:p-8" noValidate onSubmit={handleSubmit}>
       <div className="grid gap-5 sm:grid-cols-2">
         <FormField error={errors.name} id="quote-name" label="Your name">
           <Input autoComplete="name" id="quote-name" maxLength={100} onChange={(event) => update("name", event.target.value)} required value={values.name} />

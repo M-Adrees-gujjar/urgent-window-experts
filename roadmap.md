@@ -5,4 +5,5 @@
 - [x] Create a public sitemap, crawler sitemap reference, and llms.txt.
 - [x] Validate SEO, routing, metadata, sitemap output, and contact form behavior.
 - [x] Keep footer copyright, service area, and Metro Valley Digital credit together and clear of mobile floating buttons.
-- [ ] Keep the header fixed while scrolling and place About first in navigation.
+- [x] Keep the header fixed while scrolling and place About first in navigation.
+- [x] Apply compatible visual updates from the approved repository while retaining the private enquiry flow.
