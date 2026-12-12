@@ -31,3 +31,4 @@ use the editor.
 
 Public pages use independent file-based routes with a shared site shell and contact form; shared SEO helpers consume leaf-specific canonical, breadcrumb and schema inputs so metadata and navigation stay consistent.
 Generate the public sitemap from each route's required staticData decision instead of maintaining a duplicate URL list, so new public pages stay discoverable without fabricated timestamps.
+Keep new product-category detail inside existing service routes and point Conservatory navigation to the existing extensions page, avoiding duplicate pages.

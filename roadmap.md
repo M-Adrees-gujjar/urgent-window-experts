@@ -7,3 +7,12 @@
 - [x] Keep footer copyright, service area, and Metro Valley Digital credit together and clear of mobile floating buttons.
 - [x] Keep the header fixed while scrolling and place About first in navigation.
 - [x] Apply compatible visual updates from the approved repository while retaining the private enquiry flow.
+
+# Windows, doors, and customer categories
+
+- [ ] Add the requested window and door categories to their existing pages.
+- [ ] Feature Conservatory and Bi-fold Doors (3 Panel, 4 Panel) before Windows.
+- [ ] Represent Homeowners, Residential Projects, and Commercial Projects.
+- [ ] Display the existing phone and WhatsApp contact; add the extra number after the user supplies it.
+- [ ] Add Composite Doors photos when supplied; do not use placeholder product imagery.
+- [ ] Verify navigation, page metadata, and desktop/mobile presentation.
