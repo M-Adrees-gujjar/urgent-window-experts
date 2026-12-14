@@ -10,7 +10,7 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => pageHead(
     "AK Glazing | Windows, Doors & Glazing in Enfield",
-    "Thoughtfully chosen windows, doors and glazing for Enfield and North London homes. Explore the services or contact AK Glazing about your project.",
+    "Explore windows, doors and glazing for homeowners, residential and commercial projects in Enfield and North London. Contact AK Glazing to discuss your plans.",
     "/",
   ),
   component: Index,
@@ -55,6 +55,25 @@ function Index() {
               </div>
             </Link>
           ))}
+        </div>
+      </section>
+      <section aria-labelledby="project-types-heading" className="bg-secondary/60">
+        <div className="page-shell py-12 sm:py-16 lg:py-20">
+          <p className="text-sm font-semibold uppercase tracking-[0.08em] text-primary">Who we work with</p>
+          <h2 className="mt-3 max-w-3xl font-heading text-3xl font-bold sm:text-4xl" id="project-types-heading">Home improvements and projects of every scale.</h2>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">Whether you are planning a change at home or coordinating work on a property, tell us about the opening and what you have in mind.</p>
+          <ul className="motion-stagger mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { title: "Homeowners", description: "Planning a change to your home? Tell us what you would like to improve." },
+              { title: "Residential Projects", description: "Share a few details about the homes or residential work in your project." },
+              { title: "Commercial Projects", description: "Get in touch to discuss a glazing or door enquiry for a commercial property." },
+            ].map((audience) => (
+              <li className="site-card p-5 sm:p-6" key={audience.title}>
+                <h3 className="font-heading text-xl font-bold">{audience.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{audience.description}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       <section className="bg-secondary/60">

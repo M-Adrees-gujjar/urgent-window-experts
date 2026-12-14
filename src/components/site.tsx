@@ -25,12 +25,16 @@ import { absoluteSiteUrl, createBreadcrumbSchema, createPageSchema } from "@/lib
 const mapsUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2477.42706786954!2d-0.0619314!3d51.615385599999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48761f6c83fd127d%3A0xd4e5aae9968ca072!2sAk%20glazing!5e0!3m2!1sen!2s!4v1794658449646!5m2!1sen!2s";
 const reviewsUrl = "https://www.google.com/maps?cid=15340855625937363058";
 
+const contactPhoneDisplay = "+44 7928 516 083";
+const contactPhoneUrl = "tel:+447928516083";
+const contactWhatsAppUrl = "https://wa.me/447928516083";
+
 const navigation = [
   { label: "About", to: "/about" as const },
+  { label: "Conservatory & Extensions", to: "/extensions" as const },
   { label: "Windows", to: "/windows" as const },
   { label: "Doors", to: "/doors" as const },
   { label: "Glazing", to: "/glazing" as const },
-  { label: "Extensions", to: "/extensions" as const },
   { label: "Roof glazing", to: "/roof-glazing" as const },
 ];
 
@@ -224,7 +228,7 @@ function FloatingContactActions() {
           <a
             aria-label="Chat with AK Glazing on WhatsApp"
             className="grid size-14 cursor-pointer place-items-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105"
-            href="https://wa.me/447928516083"
+            href={contactWhatsAppUrl}
             rel="noreferrer"
             target="_blank"
             title="WhatsApp"
@@ -242,7 +246,7 @@ function FloatingContactActions() {
           <a
             aria-label="Call AK Glazing"
             className="grid size-14 cursor-pointer place-items-center rounded-full bg-emerald-500 text-white shadow-lg transition-transform hover:scale-105"
-            href="tel:+447928516083"
+            href={contactPhoneUrl}
             title="Call"
           >
             <Phone aria-hidden="true" className="size-6" />
@@ -330,6 +334,24 @@ export function PageIntro({ eyebrow, title, description, breadcrumbLabel }: { ey
   );
 }
 
+export function ContactDetails() {
+  return (
+    <div className="mt-7 border-t border-border pt-6">
+      <h3 className="font-heading text-lg font-bold">Call or WhatsApp AK Glazing</h3>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <a aria-label={`Call AK Glazing at ${contactPhoneDisplay}`} className="site-card flex min-h-14 items-center gap-3 p-4 text-sm font-medium transition-colors hover:text-primary" href={contactPhoneUrl}>
+          <Phone aria-hidden="true" className="size-5 shrink-0 text-primary" />
+          <span>{contactPhoneDisplay}</span>
+        </a>
+        <a aria-label="Chat with AK Glazing on WhatsApp" className="site-card flex min-h-14 items-center gap-3 p-4 text-sm font-medium transition-colors hover:text-primary" href={contactWhatsAppUrl} rel="noreferrer" target="_blank">
+          <MessageCircle aria-hidden="true" className="size-5 shrink-0 text-[#25D366]" />
+          <span>Message us on WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  );
+}
+
 export function ServicePage({ slug }: { slug: ServiceSlug }) {
   const service = servicePages[slug];
   return (
@@ -363,6 +385,26 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
           </div>
         </div>
       </section>
+      {service.categorySections?.map((categorySection) => (
+        <section aria-label={categorySection.title} className="page-shell py-12 sm:py-16 lg:py-18" key={categorySection.title}>
+          <p className="text-sm font-semibold uppercase tracking-[0.08em] text-primary">Explore your options</p>
+          <h2 className="mt-3 font-heading text-3xl font-bold">{categorySection.title}</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">{categorySection.description}</p>
+          <div className="motion-stagger mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {categorySection.categories.map((category) => (
+              <article className="site-card flex min-h-36 flex-col p-5 sm:p-6" key={category.title}>
+                <h3 className="font-heading text-xl font-bold">{category.title}</h3>
+                {category.options && (
+                  <ul aria-label={`${category.title} options`} className="mt-4 flex flex-wrap gap-2">
+                    {category.options.map((option) => <li className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-secondary-foreground" key={option}>{option}</li>)}
+                  </ul>
+                )}
+                <Link className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-primary hover:underline" to="/quote">Contact us <ArrowRight aria-hidden="true" className="size-4" /></Link>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
       <section className="page-shell py-9" aria-labelledby="related-services-heading">
         <h2 className="font-heading text-xl font-bold" id="related-services-heading">Explore related services</h2>
         <ul className="motion-stagger mt-4 grid gap-3 sm:grid-cols-2">

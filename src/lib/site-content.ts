@@ -13,9 +13,20 @@ export const servicePages = {
     imageWidth: 1280,
     imageHeight: 1024,
     detail: "From a single replacement to a whole home, start with the opening, the look you want and what matters most day to day. We can help you compare frame materials, glazing and opening styles before you choose.",
-    features: ["Casement and flush styles", "Sliding sash and tilt-and-turn options", "uPVC and aluminium frames", "Glazing and colour options to discuss"],
+    features: ["uPVC and aluminium frames", "Glazing and colour options to discuss", "Options for a single opening or a whole home", "Styles considered around your property's character"],
+    categorySections: [
+      {
+        title: "Window styles",
+        description: "Explore these window types for homes and projects in Enfield and North London.",
+        categories: [
+          { title: "Tilt and Turn Windows" },
+          { title: "Sash Windows" },
+          { title: "Casement Windows" },
+        ],
+      },
+    ],
     faqs: [
-      { question: "Which window style should I choose?", answer: "It depends on the building, how each room is used and the look you want. Tell us about the property and we can talk through suitable styles." },
+      { question: "Which window style should I choose?", answer: "Tilt and turn, sash and casement styles suit different properties and openings. Tell us about your home or project and the look you have in mind, and we can discuss a suitable direction." },
       { question: "Can you replace just one window?", answer: "Yes. Start with the opening you have in mind; we can discuss a single replacement as well as a larger project." },
       { question: "Do you work on older homes?", answer: "We can discuss window options for different property styles. If your home is listed or in a conservation area, tell us early so any relevant requirements can be considered." },
     ],
@@ -30,11 +41,28 @@ export const servicePages = {
     imageWidth: 1280,
     imageHeight: 1024,
     detail: "Door choices start with where it sits and what you want it to do. Consider the opening, the amount of light you want, the style of your home and the way people move through it.",
-    features: ["Front and entrance doors", "Composite and aluminium options", "French and sliding patio doors", "Colours, glazing and hardware to choose"],
+    features: ["Colours, glazing and hardware to discuss", "Options for entrance and garden openings", "Styles considered around your property's character", "Choices shaped by the opening and how you use it"],
+    categorySections: [
+      {
+        title: "Door styles",
+        description: "Start with the type of opening and the way you want the door to work for your property.",
+        categories: [
+          { title: "Front Doors" },
+          { title: "Patio Doors" },
+          { title: "Sliding Doors" },
+        ],
+      },
+      {
+        title: "Special Doors",
+        description: "Composite Doors are shown as a separate category. Contact us to discuss your project.",
+        categories: [{ title: "Composite Doors" }],
+      },
+    ],
     faqs: [
       { question: "Can I choose my door colour and hardware?", answer: "Colour, glazing and hardware choices depend on the door range. Share the look you have in mind and we can discuss what is available." },
       { question: "What is the difference between a sliding and bi-fold door?", answer: "Both open a room to the garden in different ways. Sliding panels move across the opening, while bi-fold panels fold together. The right fit depends on your opening and how you plan to use it." },
       { question: "Can you supply a door to match existing windows?", answer: "We can discuss finishes and styles that complement your current windows. A photo of the property is helpful when you enquire." },
+      { question: "Can I enquire about composite doors?", answer: "Yes. Tell us about the entrance and the style you have in mind, and we can discuss your enquiry." },
     ],
   },
   glazing: {
@@ -64,11 +92,19 @@ export const servicePages = {
     imageWidth: 1280,
     imageHeight: 1024,
     detail: "Every home and garden has its own opportunities and constraints. Start by describing the space you want to create, how you expect to use it and the part of the house you would like to open up.",
-    features: ["Conservatories and orangeries", "Glazed extensions and roof lanterns", "Garden-facing bi-fold and sliding doors", "Roof replacement options to discuss"],
+    features: ["Glazed extension layouts to discuss", "Roof lantern and daylight options", "Replacement roof options to discuss", "Planning around your home and garden"],
+    categorySections: [
+      {
+        title: "Conservatory",
+        description: "Explore bi-fold door panel options as part of your conservatory project.",
+        categories: [{ title: "Bi-fold Doors", options: ["3 Panel", "4 Panel"] }],
+      },
+    ],
     faqs: [
       { question: "What is the difference between a conservatory and an orangery?", answer: "They are different approaches to a light-filled room, with choices around structure, roof and how much glazing you want. The best fit depends on the house and your brief." },
       { question: "Will I need planning permission?", answer: "That depends on the property and the proposed work. Check current guidance with your local planning authority or a qualified planning professional before work begins." },
       { question: "Can I improve an existing conservatory?", answer: "If your room feels too hot, cold or noisy, there may be glazing or roof options worth discussing. We would first need to understand the existing structure." },
+      { question: "Can I ask about 3-panel or 4-panel bi-fold doors?", answer: "Yes. Tell us about the opening and how you plan to use the space, and we can discuss the panel options with you." },
     ],
   },
   "roof-glazing": {

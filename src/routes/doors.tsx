@@ -3,7 +3,7 @@ import { ServicePage, pageHead } from "@/components/site";
 
 export const Route = createFileRoute("/doors")({
   staticData: { sitemap: true },
-  head: () => pageHead("Front & Garden Doors for Enfield Homes | AK Glazing", "Find an entrance or garden door to suit your home, with choices in style, glazing and hardware for Enfield and North London properties.", "/doors", { breadcrumbLabel: "Doors", pageType: "Service", serviceType: "Front, patio and garden doors" }),
+  head: () => pageHead("Front, Patio & Sliding Doors in Enfield | AK Glazing", "Explore front, patio and sliding doors, plus composite door enquiries, for Enfield and North London homes and projects.", "/doors", { breadcrumbLabel: "Doors", pageType: "Service", serviceType: "Front, patio and garden doors" }),
   component: DoorsPage,
 });
 
