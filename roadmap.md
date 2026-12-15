@@ -10,9 +10,10 @@
 
 # Windows, doors, and customer categories
 
-- [ ] Add the requested window and door categories to their existing pages.
-- [ ] Feature Conservatory and Bi-fold Doors (3 Panel, 4 Panel) before Windows.
-- [ ] Represent Homeowners, Residential Projects, and Commercial Projects.
-- [ ] Display the existing phone and WhatsApp contact; add the extra number after the user supplies it.
+- [x] Add the requested window and door categories to their existing pages.
+- [x] Feature Conservatory and Bi-fold Doors (3 Panel, 4 Panel) before Windows.
+- [x] Represent Homeowners, Residential Projects, and Commercial Projects.
+- [x] Keep the existing phone and WhatsApp contact displayed.
+- [ ] Add the additional phone number once the user supplies it.
 - [ ] Add Composite Doors photos when supplied; do not use placeholder product imagery.
-- [ ] Verify navigation, page metadata, and desktop/mobile presentation.
+- [x] Verify navigation, page metadata, and desktop/mobile presentation.

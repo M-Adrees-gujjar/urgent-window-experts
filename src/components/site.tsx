@@ -385,7 +385,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
           </div>
         </div>
       </section>
-      {service.categorySections?.map((categorySection) => (
+      {"categorySections" in service && service.categorySections.map((categorySection) => (
         <section aria-label={categorySection.title} className="page-shell py-12 sm:py-16 lg:py-18" key={categorySection.title}>
           <p className="text-sm font-semibold uppercase tracking-[0.08em] text-primary">Explore your options</p>
           <h2 className="mt-3 font-heading text-3xl font-bold">{categorySection.title}</h2>
@@ -394,7 +394,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
             {categorySection.categories.map((category) => (
               <article className="site-card flex min-h-36 flex-col p-5 sm:p-6" key={category.title}>
                 <h3 className="font-heading text-xl font-bold">{category.title}</h3>
-                {category.options && (
+                {"options" in category && (
                   <ul aria-label={`${category.title} options`} className="mt-4 flex flex-wrap gap-2">
                     {category.options.map((option) => <li className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-secondary-foreground" key={option}>{option}</li>)}
                   </ul>
