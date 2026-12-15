@@ -14,6 +14,7 @@
 - [x] Feature Conservatory and Bi-fold Doors (3 Panel, 4 Panel) before Windows.
 - [x] Represent Homeowners, Residential Projects, and Commercial Projects.
 - [x] Keep the existing phone and WhatsApp contact displayed.
-- [ ] Add the additional phone number once the user supplies it.
+- [x] Add the additional phone number supplied by the user.
+- [ ] Confirm whether the additional number should also open WhatsApp.
 - [ ] Add Composite Doors photos when supplied; do not use placeholder product imagery.
 - [x] Verify navigation, page metadata, and desktop/mobile presentation.

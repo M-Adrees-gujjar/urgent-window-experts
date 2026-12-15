@@ -27,6 +27,8 @@ const reviewsUrl = "https://www.google.com/maps?cid=15340855625937363058";
 
 const contactPhoneDisplay = "+44 7928 516 083";
 const contactPhoneUrl = "tel:+447928516083";
+const additionalPhoneDisplay = "0208 561 5574";
+const additionalPhoneUrl = "tel:+442085615574";
 const contactWhatsAppUrl = "https://wa.me/447928516083";
 
 const navigation = [
@@ -180,6 +182,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-background/50">Start a conversation</h2>
             <p className="mt-5 text-sm leading-6 text-background/75">Tell us what you have in mind and where the property is. We’ll take it from there.</p>
+            <div className="mt-4 grid gap-2 text-sm text-background/75">
+              <a aria-label={`Call AK Glazing at ${contactPhoneDisplay}`} className="inline-flex items-center gap-2 transition-colors hover:text-background" href={contactPhoneUrl}><Phone aria-hidden="true" className="size-4 shrink-0" />{contactPhoneDisplay}</a>
+              <a aria-label={`Call AK Glazing at ${additionalPhoneDisplay}`} className="inline-flex items-center gap-2 transition-colors hover:text-background" href={additionalPhoneUrl}><Phone aria-hidden="true" className="size-4 shrink-0" />{additionalPhoneDisplay}</a>
+            </div>
             <Button asChild className="mt-5" variant="secondary">
               <Link to="/quote">Contact us <ArrowRight aria-hidden="true" /></Link>
             </Button>
@@ -337,11 +343,15 @@ export function PageIntro({ eyebrow, title, description, breadcrumbLabel }: { ey
 export function ContactDetails() {
   return (
     <div className="mt-7 border-t border-border pt-6">
-      <h3 className="font-heading text-lg font-bold">Call or WhatsApp AK Glazing</h3>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+      <h3 className="font-heading text-lg font-bold">Call AK Glazing or message us on WhatsApp</h3>
+      <div className="mt-4 grid gap-3">
         <a aria-label={`Call AK Glazing at ${contactPhoneDisplay}`} className="site-card flex min-h-14 items-center gap-3 p-4 text-sm font-medium transition-colors hover:text-primary" href={contactPhoneUrl}>
           <Phone aria-hidden="true" className="size-5 shrink-0 text-primary" />
           <span>{contactPhoneDisplay}</span>
+        </a>
+        <a aria-label={`Call AK Glazing at ${additionalPhoneDisplay}`} className="site-card flex min-h-14 items-center gap-3 p-4 text-sm font-medium transition-colors hover:text-primary" href={additionalPhoneUrl}>
+          <Phone aria-hidden="true" className="size-5 shrink-0 text-primary" />
+          <span>{additionalPhoneDisplay}</span>
         </a>
         <a aria-label="Chat with AK Glazing on WhatsApp" className="site-card flex min-h-14 items-center gap-3 p-4 text-sm font-medium transition-colors hover:text-primary" href={contactWhatsAppUrl} rel="noreferrer" target="_blank">
           <MessageCircle aria-hidden="true" className="size-5 shrink-0 text-[#25D366]" />
